@@ -1,0 +1,20 @@
+{
+  "name": "banking-management-system-frontend",
+  "version": "1.0.0",
+  "description": "Frontend application for Banking Management System",
+  "main": "app.js",
+  "scripts": {
+    "start": "serve .",
+    "dev": "serve ."
+  },
+  "keywords": [
+    "banking",
+    "frontend",
+    "management-system"
+  ],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "serve": "^14.2.4"
+  }
+}

@@ -1,0 +1,1485 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apex Banking Management System</title>
+  <meta name="description" content="Next-Generation Banking Management System for Customers and Administrators.">
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="dark-theme">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="brand" id="nav-brand">
+        <div class="brand-icon">
+          <i class="fa-solid fa-building-columns"></i>
+        </div>
+        <span class="brand-name">Apex<span class="highlight">Bank</span></span>
+      </div>
+
+      <div class="nav-actions">
+        <button id="theme-toggle-btn" class="icon-btn" title="Toggle Light/Dark Theme">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+
+        <div id="user-badge" class="user-badge hidden">
+          <div class="avatar" id="user-avatar">U</div>
+          <div class="user-info">
+            <span class="username" id="display-username">User</span>
+            <span class="role-badge" id="display-role">CUSTOMER</span>
+          </div>
+        </div>
+
+        <button id="auth-logout-btn" class="btn btn-outline hidden">
+          <i class="fa-solid fa-arrow-right-from-bracket"></i> Logout
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content Container -->
+  <main class="main-layout">
+
+    <!-- PUBLIC AUTH VIEW -->
+    <section id="auth-section" class="view-section active">
+      <div class="hero-container">
+        <div class="hero-content">
+          <div class="hero-badge"><i class="fa-solid fa-shield-halved"></i> Enterprise Banking Portal</div>
+          <h1 class="hero-title">Manage Your Wealth With Confidence & Speed</h1>
+          <p class="hero-subtitle">Experience seamless transfers, instant loan processing, real-time analytics, and
+            total account management in one dynamic banking ecosystem.</p>
+          <div class="hero-features">
+            <div class="feature-chip"><i class="fa-solid fa-lock"></i> 256-bit Encrypted</div>
+            <div class="feature-chip"><i class="fa-solid fa-bolt"></i> Instant Settlement</div>
+            <div class="feature-chip"><i class="fa-solid fa-chart-line"></i> Real-time Auditing</div>
+          </div>
+        </div>
+
+        <div class="auth-card-wrapper">
+          <div class="auth-card">
+            <div class="auth-tabs">
+              <button class="auth-tab active" data-tab="customer-login">Customer Sign In</button>
+              <button class="auth-tab" data-tab="admin-login">Admin Sign In</button>
+            </div>
+
+            <!-- Customer Login Form -->
+            <form id="customer-login-form" class="auth-form active">
+              <h2>Welcome Back</h2>
+              <p class="form-desc">Sign in to manage your customer accounts and loans.</p>
+
+              <div class="form-group">
+                <label for="cust-username"><i class="fa-solid fa-user"></i> Username</label>
+                <input type="text" id="cust-username" required placeholder="e.g. john_doe" autocomplete="username">
+              </div>
+
+              <div class="form-group">
+                <label for="cust-password"><i class="fa-solid fa-key"></i> Password</label>
+                <input type="password" id="cust-password" required placeholder="••••••••"
+                  autocomplete="current-password">
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-block">
+                <span>Sign In as Customer</span> <i class="fa-solid fa-arrow-right"></i>
+              </button>
+
+              <div class="auth-footer">
+                <p>New to Apex Bank? <a href="#" id="show-register-cust-btn">Self Register Here</a></p>
+              </div>
+            </form>
+
+            <!-- Admin Login Form -->
+            <form id="admin-login-form" class="auth-form">
+              <h2>Administrator Desk</h2>
+              <p class="form-desc">Sign in with administrator credentials for executive bank oversight.</p>
+
+              <div class="form-group">
+                <label for="admin-username"><i class="fa-solid fa-user-shield"></i> Admin Username</label>
+                <input type="text" id="admin-username" required placeholder="e.g. admin" autocomplete="username">
+              </div>
+
+              <div class="form-group">
+                <label for="admin-password"><i class="fa-solid fa-key"></i> Password</label>
+                <input type="password" id="admin-password" required placeholder="••••••••"
+                  autocomplete="current-password">
+              </div>
+
+              <button type="submit" class="btn btn-accent btn-block">
+                <span>Sign In as Admin</span> <i class="fa-solid fa-shield-halved"></i>
+              </button>
+
+              <div class="auth-footer">
+                <p>Register new admin account? <a href="#" id="show-register-admin-btn">Register Admin</a></p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CUSTOMER PORTAL VIEW -->
+    <section id="customer-portal" class="view-section hidden">
+      <div class="portal-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+          <ul class="sidebar-menu">
+            <li class="menu-item active" data-view="cust-dashboard">
+              <i class="fa-solid fa-chart-pie"></i> <span>Dashboard</span>
+            </li>
+            <li class="menu-item" data-view="cust-accounts">
+              <i class="fa-solid fa-wallet"></i> <span>My Accounts</span>
+            </li>
+            <li class="menu-item" data-view="cust-transactions">
+              <i class="fa-solid fa-receipt"></i> <span>Transactions Ledger</span>
+            </li>
+            <li class="menu-item" data-view="cust-loans">
+              <i class="fa-solid fa-hand-holding-dollar"></i> <span>Loans & EMI</span>
+            </li>
+            <li class="menu-item" data-view="cust-profile">
+              <i class="fa-solid fa-id-card"></i> <span>Profile Details</span>
+            </li>
+          </ul>
+        </aside>
+
+        <!-- Portal Main Content View Area -->
+        <div class="portal-content">
+
+          <!-- Customer Dashboard -->
+          <div id="cust-dashboard" class="portal-tab-content active">
+            <div class="content-header">
+              <div>
+                <h1 class="page-title">Customer Overview</h1>
+                <p class="page-subtitle">Welcome back, <span id="welcome-cust-name"
+                    class="highlight-text">Customer</span>!</p>
+              </div>
+              <div class="header-actions">
+                <button class="btn btn-primary" id="quick-transfer-btn"><i class="fa-solid fa-paper-plane"></i> Quick
+                  Transfer</button>
+              </div>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+              <div class="stat-card gradient-blue">
+                <div class="stat-icon"><i class="fa-solid fa-sack-dollar"></i></div>
+                <div class="stat-info">
+                  <span class="stat-label">Total Net Balance</span>
+                  <h2 class="stat-value" id="cust-total-balance">$0.00</h2>
+                </div>
+              </div>
+
+              <div class="stat-card gradient-emerald">
+                <div class="stat-icon"><i class="fa-solid fa-credit-card"></i></div>
+                <div class="stat-info">
+                  <span class="stat-label">Active Accounts</span>
+                  <h2 class="stat-value" id="cust-account-count">0</h2>
+                </div>
+              </div>
+
+              <div class="stat-card gradient-purple">
+                <div class="stat-icon"><i class="fa-solid fa-file-invoice-dollar"></i></div>
+                <div class="stat-info">
+                  <span class="stat-label">Applied Loans</span>
+                  <h2 class="stat-value" id="cust-loans-count">0</h2>
+                </div>
+              </div>
+            </div>
+
+            <!-- Quick Beneficiaries Bar -->
+            <div class="card beneficiary-card mb-4" id="beneficiary-wrapper">
+              <div class="card-header py-2" style="padding: 10px 16px;">
+                <h4 style="font-size: 0.9rem; margin:0;"><i class="fa-solid fa-bolt text-amber"></i> Quick Transfer Beneficiaries</h4>
+                <small class="text-muted">Click any recipient to launch instant transfer</small>
+              </div>
+              <div class="card-body py-2" style="padding: 10px 16px;">
+                <div id="quick-beneficiaries-list" class="beneficiaries-chips-container">
+                  <!-- Populated dynamically -->
+                </div>
+              </div>
+            </div>
+
+            <!-- Financial Analytics & Cash Flow Summary Widget -->
+            <div class="card mb-4 analytics-card">
+              <div class="card-header">
+                <h3><i class="fa-solid fa-chart-area text-indigo"></i> Cash Flow & Financial Health Analytics</h3>
+                <span class="badge badge-active" id="financial-health-badge">Good Health</span>
+              </div>
+              <div class="card-body">
+                <div class="analytics-grid">
+                  <div class="analytics-metric">
+                    <span class="analytics-label">Total Inflow (Deposits)</span>
+                    <h3 class="text-emerald" id="analytics-inflow">$0.00</h3>
+                  </div>
+                  <div class="analytics-metric">
+                    <span class="analytics-label">Total Outflow (Withdrawals/Transfers)</span>
+                    <h3 class="text-amber" id="analytics-outflow">$0.00</h3>
+                  </div>
+                  <div class="analytics-metric">
+                    <span class="analytics-label">Net Liquidity Surplus</span>
+                    <h3 class="text-indigo" id="analytics-net-flow">$0.00</h3>
+                  </div>
+                </div>
+                <div class="progress-bar-container mt-3">
+                  <div class="progress-bar-header">
+                    <span>Inflow vs. Outflow Distribution</span>
+                    <span id="analytics-ratio-text">0% Inflow / 0% Outflow</span>
+                  </div>
+                  <div class="progress-bar-track">
+                    <div id="analytics-inflow-bar" class="progress-bar-fill fill-emerald" style="width: 50%;"></div>
+                    <div id="analytics-outflow-bar" class="progress-bar-fill fill-amber" style="width: 50%;"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Dashboard Grid -->
+            <div class="dashboard-grid">
+              <!-- Account Summary -->
+              <div class="card">
+                <div class="card-header">
+                  <h3><i class="fa-solid fa-wallet"></i> My Accounts</h3>
+                  <button class="btn btn-sm btn-outline" id="view-all-accounts-btn">View All</button>
+                </div>
+                <div class="card-body">
+                  <div id="dashboard-accounts-list" class="accounts-summary-list">
+                    <!-- Populated dynamically -->
+                  </div>
+                </div>
+              </div>
+
+              <!-- Recent Activity -->
+              <div class="card">
+                <div class="card-header">
+                  <h3><i class="fa-solid fa-clock-rotate-left"></i> Recent Transactions</h3>
+                  <button class="btn btn-sm btn-outline" id="view-all-txns-btn">Full Ledger</button>
+                </div>
+                <div class="card-body">
+                  <div id="dashboard-txns-list" class="transactions-list">
+                    <!-- Populated dynamically -->
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Customer Accounts Tab -->
+          <div id="cust-accounts" class="portal-tab-content hidden">
+            <div class="content-header">
+              <div>
+                <h1 class="page-title">Bank Accounts</h1>
+                <p class="page-subtitle">Manage your savings and current accounts.</p>
+              </div>
+              <div class="header-actions">
+                <button class="btn btn-outline" id="cust-lookup-account-btn"><i class="fa-solid fa-magnifying-glass"></i> Lookup Account</button>
+                <button class="btn btn-secondary" id="cust-deposit-btn"><i class="fa-solid fa-circle-plus"></i>
+                  Deposit</button>
+                <button class="btn btn-secondary" id="cust-withdraw-btn"><i class="fa-solid fa-circle-minus"></i>
+                  Withdraw</button>
+                <button class="btn btn-primary" id="cust-transfer-btn"><i class="fa-solid fa-money-bill-transfer"></i>
+                  Transfer</button>
+              </div>
+            </div>
+
+            <div id="cust-accounts-grid" class="cards-grid">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <!-- Customer Transactions Tab -->
+          <div id="cust-transactions" class="portal-tab-content hidden">
+            <div class="content-header">
+              <div>
+                <h1 class="page-title">Transaction History</h1>
+                <p class="page-subtitle">Complete ledger of your deposits, withdrawals, and transfers.</p>
+              </div>
+              <div class="header-actions">
+                <button class="btn btn-outline" id="cust-export-csv-btn"><i class="fa-solid fa-file-csv"></i> Export Statement CSV</button>
+              </div>
+            </div>
+
+            <div class="filter-bar">
+              <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="cust-txn-search" placeholder="Search by ID, Description or Account...">
+              </div>
+              <div class="filter-group">
+                <select id="cust-history-account-select" class="form-select" title="Filter by Account">
+                  <option value="ALL">All My Accounts</option>
+                </select>
+                <select id="cust-txn-type-filter" class="form-select">
+                  <option value="ALL">All Types</option>
+                  <option value="DEPOSIT">Deposits</option>
+                  <option value="WITHDRAW">Withdrawals</option>
+                  <option value="TRANSFER">Transfers</option>
+                </select>
+                <select id="cust-txn-date-filter" class="form-select">
+                  <option value="ALL">All Time</option>
+                  <option value="7">Last 7 Days</option>
+                  <option value="30">Last 30 Days</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="table-container">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Txn ID</th>
+                    <th>Date & Time</th>
+                    <th>Type</th>
+                    <th>Source Acc</th>
+                    <th>Destination Acc</th>
+                    <th>Amount</th>
+                    <th>Description</th>
+                  </tr>
+                </thead>
+                <tbody id="cust-txn-table-body">
+                  <!-- Populated dynamically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Customer Loans Tab -->
+          <div id="cust-loans" class="portal-tab-content hidden">
+            <div class="content-header">
+              <div>
+                <h1 class="page-title">Loans & Financial Assistance</h1>
+                <p class="page-subtitle">Track your loan applications and calculate EMIs.</p>
+              </div>
+              <div class="header-actions">
+                <button class="btn btn-primary" id="apply-loan-btn"><i class="fa-solid fa-file-signature"></i> Apply for
+                  Loan</button>
+              </div>
+            </div>
+
+            <!-- Loan Application Status Tracker -->
+            <div class="card mb-4" id="loan-status-card">
+              <div class="card-header">
+                <h3><i class="fa-solid fa-magnifying-glass-dollar text-indigo"></i> Check Loan Application Status</h3>
+              </div>
+              <div class="card-body">
+                <form id="check-loan-status-form" style="display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap;">
+                  <div class="form-group" style="flex: 1; min-width: 220px; margin-bottom: 0;">
+                    <label for="loan-status-id-input">Enter Loan ID</label>
+                    <input type="text" id="loan-status-id-input" required placeholder="e.g. LOAN10001">
+                  </div>
+                  <button type="submit" class="btn btn-primary"><i class="fa-solid fa-search"></i> Check Status</button>
+                </form>
+                <div id="loan-status-result-box" class="hidden" style="margin-top: 16px; padding: 14px; border-radius: var(--radius-sm); background-color: var(--bg-secondary); border: 1px solid var(--border-color); display: flex; align-items: center; justify-content: space-between;">
+                  <div>
+                    <span style="color: var(--text-secondary);">Loan ID: </span>
+                    <strong id="loan-status-target-id" style="font-family: monospace;">-</strong>
+                  </div>
+                  <div>
+                    <span style="color: var(--text-secondary); margin-right: 8px;">Current Status:</span>
+                    <span class="badge badge-pending" id="loan-status-badge">UNKNOWN</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Active Loan Payoff Progress Card -->
+            <div id="cust-active-loan-banner" class="card mb-4 hidden" style="border-left: 4px solid var(--secondary);">
+              <div class="card-header">
+                <h3><i class="fa-solid fa-hand-holding-dollar text-emerald"></i> Active Loan Repayment Tracker</h3>
+                <span class="badge badge-active" id="active-loan-type-tag">HOME LOAN</span>
+              </div>
+              <div class="card-body">
+                <div class="analytics-grid" style="grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));">
+                  <div>
+                    <span class="analytics-label">Principal Amount</span>
+                    <h3 id="active-loan-amount">$0.00</h3>
+                  </div>
+                  <div>
+                    <span class="analytics-label">Estimated Monthly EMI</span>
+                    <h3 class="text-emerald" id="active-loan-emi">$0.00</h3>
+                  </div>
+                  <div>
+                    <span class="analytics-label">Tenure</span>
+                    <h3 id="active-loan-tenure">0 Months</h3>
+                  </div>
+                  <div style="display: flex; align-items: center; justify-content: flex-end;">
+                    <button class="btn btn-primary" id="pay-emi-quick-btn"><i class="fa-solid fa-paper-plane"></i> Pay Monthly EMI</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="loans-layout">
+              <!-- Loan Applications History -->
+              <div class="card flex-2">
+                <div class="card-header">
+                  <h3><i class="fa-solid fa-list-check"></i> My Loan Applications</h3>
+                </div>
+                <div class="card-body">
+                  <div class="table-container">
+                    <table class="data-table">
+                      <thead>
+                        <tr>
+                          <th>Loan ID</th>
+                          <th>Type</th>
+                          <th>Amount</th>
+                          <th>Rate (%)</th>
+                          <th>Tenure</th>
+                          <th>Status</th>
+                          <th>Applied Date</th>
+                        </tr>
+                      </thead>
+                      <tbody id="cust-loans-table-body">
+                        <!-- Populated dynamically -->
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Interactive EMI Calculator -->
+              <div class="card flex-1 emi-card">
+                <div class="card-header">
+                  <h3><i class="fa-solid fa-calculator"></i> EMI Calculator</h3>
+                </div>
+                <div class="card-body">
+                  <form id="emi-calc-form">
+                    <div class="form-group">
+                      <label for="emi-principal">Loan Amount ($)</label>
+                      <input type="number" id="emi-principal" value="50000" min="1000" step="1000" required>
+                    </div>
+
+                    <div class="form-group">
+                      <label for="emi-rate">Interest Rate (% p.a.)</label>
+                      <input type="number" id="emi-rate" value="8.5" min="0.1" step="0.1" required>
+                    </div>
+
+                    <div class="form-group">
+                      <label for="emi-tenure">Tenure (Months)</label>
+                      <input type="number" id="emi-tenure" value="24" min="1" max="360" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-accent btn-block"><i class="fa-solid fa-chart-pie"></i>
+                      Calculate EMI</button>
+                  </form>
+
+                  <div class="emi-result-box hidden" id="emi-result-box">
+                    <span class="emi-result-label">Estimated Monthly EMI</span>
+                    <h2 class="emi-amount" id="emi-output">$0.00</h2>
+                    <div class="emi-breakdown">
+                      <div><span>Total Principal:</span> <strong id="emi-breakdown-principal">$0</strong></div>
+                      <div><span>Total Interest:</span> <strong id="emi-breakdown-interest">$0</strong></div>
+                      <div><span>Total Payable:</span> <strong id="emi-breakdown-total">$0</strong></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Customer Profile Tab -->
+          <div id="cust-profile" class="portal-tab-content hidden">
+            <div class="content-header">
+              <div>
+                <h1 class="page-title">My Profile</h1>
+                <p class="page-subtitle">Manage your personal banking details.</p>
+              </div>
+              <div class="header-actions">
+                <button class="btn btn-outline" id="edit-profile-btn"><i class="fa-solid fa-pen-to-square"></i> Edit
+                  Profile</button>
+                <button class="btn btn-danger" id="delete-profile-btn"><i class="fa-solid fa-user-slash"></i> Delete Profile</button>
+              </div>
+            </div>
+
+            <!-- Existing Profile Card -->
+            <div class="profile-card card" id="cust-profile-card">
+              <div class="profile-header-banner">
+                <div class="profile-avatar-large" id="profile-avatar-lg">C</div>
+                <div class="profile-title-group">
+                  <h2 id="profile-full-name">Customer Name</h2>
+                  <span class="profile-id-badge" id="profile-cust-id">CID: -</span>
+                </div>
+              </div>
+
+              <div class="profile-details-grid">
+                <div class="detail-item">
+                  <span class="detail-label"><i class="fa-solid fa-user"></i> Username</span>
+                  <span class="detail-value" id="profile-username">-</span>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-label"><i class="fa-solid fa-envelope"></i> Email Address</span>
+                  <span class="detail-value" id="profile-email">-</span>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-label"><i class="fa-solid fa-phone"></i> Phone Number</span>
+                  <span class="detail-value" id="profile-phone">-</span>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-label"><i class="fa-solid fa-location-dot"></i> Address</span>
+                  <span class="detail-value" id="profile-address">-</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Missing Profile State Card -->
+            <div id="cust-no-profile-card" class="card hidden" style="padding: 40px; text-align: center;">
+              <i class="fa-solid fa-id-card-clip" style="font-size: 3.5rem; color: var(--accent); margin-bottom: 16px;"></i>
+              <h2>Profile Details Not Found</h2>
+              <p class="text-muted" style="max-width: 500px; margin: 0 auto 24px auto;">You have registered a user account, but haven't created your customer profile yet. Complete your profile details to unlock full banking features.</p>
+              <button class="btn btn-primary btn-lg" id="create-profile-prompt-btn"><i class="fa-solid fa-user-plus"></i> Create Customer Profile Now</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ADMIN PORTAL VIEW -->
+    <section id="admin-portal" class="view-section hidden">
+      <div class="portal-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar admin-sidebar">
+          <ul class="sidebar-menu">
+            <li class="menu-item active" data-view="admin-dashboard">
+              <i class="fa-solid fa-chart-line"></i> <span>Executive Desk</span>
+            </li>
+            <li class="menu-item" data-view="admin-bank-desk">
+              <i class="fa-solid fa-cash-register"></i> <span>Bank Desk</span>
+            </li>
+            <li class="menu-item" data-view="admin-customers">
+              <i class="fa-solid fa-users"></i> <span>Customer Directory</span>
+            </li>
+            <li class="menu-item" data-view="admin-accounts">
+              <i class="fa-solid fa-vault"></i> <span>Account Management</span>
+            </li>
+            <li class="menu-item" data-view="admin-loans">
+              <i class="fa-solid fa-stamp"></i> <span>Loan Approvals</span>
+            </li>
+            <li class="menu-item" data-view="admin-reports">
+              <i class="fa-solid fa-file-export"></i> <span>Global Audit Reports</span>
+            </li>
+          </ul>
+        </aside>
+
+        <!-- Admin Main Content Area -->
+        <div class="portal-content">
+
+          <!-- Admin Dashboard -->
+          <div id="admin-dashboard" class="portal-tab-content active">
+            <div class="content-header">
+              <div>
+                <h1 class="page-title">System Dashboard</h1>
+                <p class="page-subtitle">Real-time banking operational statistics and metrics.</p>
+              </div>
+              <div class="header-actions">
+                <button class="btn btn-accent" id="admin-onboard-cust-btn"><i class="fa-solid fa-user-plus"></i> Onboard
+                  Customer</button>
+                <button class="btn btn-primary" id="admin-open-acc-btn"><i class="fa-solid fa-folder-plus"></i> Open
+                  Account</button>
+              </div>
+            </div>
+
+            <div class="stats-grid mb-4">
+              <div class="stat-card gradient-blue">
+                <div class="stat-icon"><i class="fa-solid fa-users"></i></div>
+                <div class="stat-info">
+                  <span class="stat-label">Total Customers</span>
+                  <h2 class="stat-value" id="kpi-total-customers">0</h2>
+                </div>
+              </div>
+
+              <div class="stat-card gradient-emerald">
+                <div class="stat-icon"><i class="fa-solid fa-vault"></i></div>
+                <div class="stat-info">
+                  <span class="stat-label">Total Bank Accounts</span>
+                  <h2 class="stat-value" id="kpi-total-accounts">0</h2>
+                </div>
+              </div>
+
+              <div class="stat-card gradient-purple">
+                <div class="stat-icon"><i class="fa-solid fa-stamp"></i></div>
+                <div class="stat-info">
+                  <span class="stat-label">Pending Loan Apps</span>
+                  <h2 class="stat-value" id="kpi-pending-loans">0</h2>
+                </div>
+              </div>
+
+              <div class="stat-card gradient-amber">
+                <div class="stat-icon"><i class="fa-solid fa-money-bill-trend-up"></i></div>
+                <div class="stat-info">
+                  <span class="stat-label">Total Bank Ledger Balance</span>
+                  <h2 class="stat-value" id="kpi-total-deposits">$0.00</h2>
+                </div>
+              </div>
+            </div>
+
+            <!-- Admin Visualization Charts -->
+            <div class="dashboard-grid mb-4">
+              <div class="card">
+                <div class="card-header">
+                  <h3><i class="fa-solid fa-chart-pie text-indigo"></i> Bank Account Status Breakdown</h3>
+                </div>
+                <div class="card-body" style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px;">
+                  <canvas id="admin-account-chart" width="280" height="180"></canvas>
+                  <div id="account-chart-legend" style="display: flex; gap: 16px; margin-top: 12px; font-size: 0.85rem;"></div>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <h3><i class="fa-solid fa-chart-column text-emerald"></i> Global Transaction Breakdown</h3>
+                </div>
+                <div class="card-body" style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px;">
+                  <canvas id="admin-reports-chart" width="340" height="180"></canvas>
+                  <div id="reports-chart-legend" style="display: flex; gap: 16px; margin-top: 12px; font-size: 0.85rem;"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Quick Audit & Pending Actions -->
+            <div class="dashboard-grid">
+              <div class="card">
+                <div class="card-header">
+                  <h3><i class="fa-solid fa-clock"></i> Pending Loans Needing Action</h3>
+                  <button class="btn btn-sm btn-outline" id="go-to-loan-approvals">Go to Approvals Desk</button>
+                </div>
+                <div class="card-body">
+                  <div class="table-container">
+                    <table class="data-table">
+                      <thead>
+                        <tr>
+                          <th>Loan ID</th>
+                          <th>Customer ID</th>
+                          <th>Type</th>
+                          <th>Amount</th>
+                          <th>Action</th>
+                        </tr>
+                      </thead>
+                      <tbody id="dash-pending-loans-body">
+                        <!-- Populated dynamically -->
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <h3><i class="fa-solid fa-users"></i> Recent Customer Registrations</h3>
+                  <button class="btn btn-sm btn-outline" id="go-to-cust-dir">Full Directory</button>
+                </div>
+                <div class="card-body">
+                  <div class="table-container">
+                    <table class="data-table">
+                      <thead>
+                        <tr>
+                          <th>Customer ID</th>
+                          <th>Name</th>
+                          <th>Phone</th>
+                          <th>Username</th>
+                        </tr>
+                      </thead>
+                      <tbody id="dash-recent-cust-body">
+                        <!-- Populated dynamically -->
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Admin Bank Desk Tab -->
+          <div id="admin-bank-desk" class="portal-tab-content hidden">
+            <div class="content-header">
+              <div>
+                <h1 class="page-title">Bank Desk Operations</h1>
+                <p class="page-subtitle">Onboard customer profiles, open bank accounts, and perform desk services.</p>
+              </div>
+              <div class="header-actions">
+                <button class="btn btn-accent" id="bankdesk-create-cust-btn"><i class="fa-solid fa-user-plus"></i> Onboard Customer (Bank Desk)</button>
+                <button class="btn btn-primary" id="bankdesk-open-acc-btn"><i class="fa-solid fa-folder-plus"></i> Open Account (Bank Desk)</button>
+              </div>
+            </div>
+
+            <div class="dashboard-grid">
+              <div class="card">
+                <div class="card-header">
+                  <h3><i class="fa-solid fa-users text-indigo"></i> Bank Desk Customer Registry</h3>
+                </div>
+                <div class="card-body">
+                  <div class="table-container">
+                    <table class="data-table">
+                      <thead>
+                        <tr>
+                          <th>Customer ID</th>
+                          <th>Name</th>
+                          <th>Phone</th>
+                          <th>Action</th>
+                        </tr>
+                      </thead>
+                      <tbody id="bank-desk-cust-table-body">
+                        <!-- Populated dynamically -->
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <h3><i class="fa-solid fa-vault text-emerald"></i> Bank Desk Account Registry</h3>
+                </div>
+                <div class="card-body">
+                  <div class="table-container">
+                    <table class="data-table">
+                      <thead>
+                        <tr>
+                          <th>Account Number</th>
+                          <th>Customer ID</th>
+                          <th>Type</th>
+                          <th>Balance</th>
+                        </tr>
+                      </thead>
+                      <tbody id="bank-desk-acc-table-body">
+                        <!-- Populated dynamically -->
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Admin Customers Directory Tab -->
+          <div id="admin-customers" class="portal-tab-content hidden">
+            <div class="content-header">
+              <div>
+                <h1 class="page-title">Customer Directory</h1>
+                <p class="page-subtitle">View and manage registered bank customers.</p>
+              </div>
+              <div class="header-actions">
+                <button class="btn btn-primary" id="admin-add-cust-btn"><i class="fa-solid fa-user-plus"></i> Onboard
+                  New Customer</button>
+              </div>
+            </div>
+
+            <div class="filter-bar">
+              <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="admin-cust-search" placeholder="Search customer name, ID, phone, username...">
+              </div>
+            </div>
+
+            <div class="table-container">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Customer ID</th>
+                    <th>Full Name</th>
+                    <th>Username</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Address</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-cust-table-body">
+                  <!-- Populated dynamically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Admin Accounts Tab -->
+          <div id="admin-accounts" class="portal-tab-content hidden">
+            <div class="content-header">
+              <div>
+                <h1 class="page-title">Accounts Control</h1>
+                <p class="page-subtitle">Open new bank accounts, audit balances, and update status.</p>
+              </div>
+              <div class="header-actions">
+                <button class="btn btn-outline" id="admin-lookup-account-btn"><i class="fa-solid fa-magnifying-glass"></i> Lookup Account</button>
+                <button class="btn btn-primary" id="admin-create-account-btn"><i class="fa-solid fa-plus"></i> Open New
+                  Account</button>
+              </div>
+            </div>
+
+            <div class="filter-bar">
+              <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="admin-acc-search" placeholder="Search by Account Number or Customer ID...">
+              </div>
+            </div>
+
+            <div class="table-container">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Account Number</th>
+                    <th>Customer ID</th>
+                    <th>Account Type</th>
+                    <th>Balance</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-acc-table-body">
+                  <!-- Populated dynamically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Admin Loans Approval Tab -->
+          <div id="admin-loans" class="portal-tab-content hidden">
+            <div class="content-header">
+              <div>
+                <h1 class="page-title">Loan Approvals Desk</h1>
+                <p class="page-subtitle">Review loan applications and process funds disbursement.</p>
+              </div>
+            </div>
+
+            <div class="table-container">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Loan ID</th>
+                    <th>Customer ID</th>
+                    <th>Loan Type</th>
+                    <th>Amount Requested</th>
+                    <th>Tenure (Months)</th>
+                    <th>Applied Date</th>
+                    <th>Status</th>
+                    <th>Approval Decision</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-loans-table-body">
+                  <!-- Populated dynamically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Admin Reports Tab -->
+          <div id="admin-reports" class="portal-tab-content hidden">
+            <div class="content-header">
+              <div>
+                <h1 class="page-title">Global Audit & Reports</h1>
+                <p class="page-subtitle">Comprehensive bank-wide transaction stream auditing.</p>
+              </div>
+              <div class="header-actions">
+                <button class="btn btn-accent" id="export-csv-btn"><i class="fa-solid fa-file-csv"></i> Export to
+                  CSV</button>
+              </div>
+            </div>
+
+            <div class="filter-bar">
+              <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="admin-reports-search"
+                  placeholder="Filter transactions by ID, accounts, description...">
+              </div>
+            </div>
+
+            <div class="table-container">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Txn ID</th>
+                    <th>Timestamp</th>
+                    <th>Type</th>
+                    <th>Source Account</th>
+                    <th>Destination Account</th>
+                    <th>Amount</th>
+                    <th>Description</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-reports-table-body">
+                  <!-- Populated dynamically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODALS CONTAINER -->
+
+  <!-- Modal Backdrop -->
+  <div id="modal-backdrop" class="modal-backdrop hidden">
+
+    <!-- 1. Customer Self Registration Modal -->
+    <div id="modal-register-cust" class="modal-card hidden">
+      <div class="modal-header">
+        <h3>Customer Self Registration</h3>
+        <button class="modal-close-btn">&times;</button>
+      </div>
+      <form id="register-cust-form" class="modal-body">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="reg-firstname">First Name</label>
+            <input type="text" id="reg-firstname" required placeholder="John">
+          </div>
+          <div class="form-group">
+            <label for="reg-lastname">Last Name</label>
+            <input type="text" id="reg-lastname" required placeholder="Doe">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="reg-phone">Phone Number (10 digits)</label>
+            <input type="text" id="reg-phone" pattern="^\d{10}$" required placeholder="9876543210">
+          </div>
+          <div class="form-group">
+            <label for="reg-email">Email Address</label>
+            <input type="email" id="reg-email" required placeholder="john@example.com">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="reg-address">Address</label>
+          <input type="text" id="reg-address" required placeholder="124 Financial Way, Metro City">
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="reg-username">Account Username</label>
+            <input type="text" id="reg-username" required minlength="3" placeholder="johndoe">
+          </div>
+          <div class="form-group">
+            <label for="reg-password">Password</label>
+            <input type="password" id="reg-password" required minlength="6" placeholder="••••••••">
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline modal-cancel-btn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Complete Registration</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- 2. Admin Self Registration Modal -->
+    <div id="modal-register-admin" class="modal-card hidden">
+      <div class="modal-header">
+        <h3>Register Administrator Account</h3>
+        <button class="modal-close-btn">&times;</button>
+      </div>
+      <form id="register-admin-form" class="modal-body">
+        <div class="form-group">
+          <label for="reg-admin-name">Administrator Name</label>
+          <input type="text" id="reg-admin-name" required placeholder="Alice Supervisor">
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="reg-admin-email">Email Address</label>
+            <input type="email" id="reg-admin-email" required placeholder="admin@apexbank.com">
+          </div>
+          <div class="form-group">
+            <label for="reg-admin-username">Username</label>
+            <input type="text" id="reg-admin-username" required minlength="3" placeholder="admin_alice">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="reg-admin-password">Password</label>
+          <input type="password" id="reg-admin-password" required minlength="6" placeholder="••••••••">
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline modal-cancel-btn">Cancel</button>
+          <button type="submit" class="btn btn-accent">Register Admin</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- 3. Deposit Modal -->
+    <div id="modal-deposit" class="modal-card hidden">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-circle-plus text-emerald"></i> Deposit Funds</h3>
+        <button class="modal-close-btn">&times;</button>
+      </div>
+      <form id="deposit-form" class="modal-body">
+        <div class="form-group">
+          <label for="deposit-account-select">Select Account</label>
+          <select id="deposit-account-select" class="form-select" required></select>
+        </div>
+
+        <div class="form-group">
+          <label for="deposit-amount">Amount ($)</label>
+          <input type="number" id="deposit-amount" min="1" step="0.01" required placeholder="e.g. 500.00">
+        </div>
+
+        <div class="form-group">
+          <label for="deposit-desc">Description / Note</label>
+          <input type="text" id="deposit-desc" required placeholder="Self Deposit / Payroll">
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline modal-cancel-btn">Cancel</button>
+          <button type="submit" class="btn btn-secondary">Submit Deposit</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- 4. Withdraw Modal -->
+    <div id="modal-withdraw" class="modal-card hidden">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-circle-minus text-amber"></i> Withdraw Funds</h3>
+        <button class="modal-close-btn">&times;</button>
+      </div>
+      <form id="withdraw-form" class="modal-body">
+        <div class="form-group">
+          <label for="withdraw-account-select">Select Account</label>
+          <select id="withdraw-account-select" class="form-select" required></select>
+        </div>
+
+        <div class="form-group">
+          <label for="withdraw-amount">Amount ($)</label>
+          <input type="number" id="withdraw-amount" min="1" step="0.01" required placeholder="e.g. 200.00">
+        </div>
+
+        <div class="form-group">
+          <label for="withdraw-desc">Description / Note</label>
+          <input type="text" id="withdraw-desc" required placeholder="ATM Cash Withdrawal">
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline modal-cancel-btn">Cancel</button>
+          <button type="submit" class="btn btn-secondary">Submit Withdrawal</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- 5. Fund Transfer Modal -->
+    <div id="modal-transfer" class="modal-card hidden">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-paper-plane text-indigo"></i> Transfer Funds</h3>
+        <button class="modal-close-btn">&times;</button>
+      </div>
+      <form id="transfer-form" class="modal-body">
+        <div class="form-group">
+          <label for="transfer-from-select">From Account (Source)</label>
+          <select id="transfer-from-select" class="form-select" required></select>
+        </div>
+
+        <div class="form-group">
+          <label for="transfer-to-acc">Recipient Account Number</label>
+          <input type="text" id="transfer-to-acc" required placeholder="e.g. ACC10002">
+        </div>
+
+        <div class="form-group">
+          <label for="transfer-amount">Amount ($)</label>
+          <input type="number" id="transfer-amount" min="1" step="0.01" required placeholder="e.g. 150.00">
+        </div>
+
+        <div class="form-group">
+          <label for="transfer-desc">Transfer Description</label>
+          <input type="text" id="transfer-desc" required placeholder="Bill Payment / Gift">
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline modal-cancel-btn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Process Transfer</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- 6. Apply Loan Modal -->
+    <div id="modal-apply-loan" class="modal-card hidden">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-file-signature text-emerald"></i> Apply For Loan</h3>
+        <button class="modal-close-btn">&times;</button>
+      </div>
+      <form id="apply-loan-form" class="modal-body">
+        <div class="form-group">
+          <label for="loan-type">Loan Category</label>
+          <select id="loan-type" class="form-select" required>
+            <option value="HOME">Home Loan</option>
+            <option value="PERSONAL">Personal Loan</option>
+            <option value="EDUCATION">Education Loan</option>
+            <option value="VEHICLE">Vehicle Loan</option>
+            <option value="GOLD">Gold Loan</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="loan-amount">Requested Principal Amount ($)</label>
+            <input type="number" id="loan-amount" min="100" step="100" required placeholder="10000">
+          </div>
+          <div class="form-group">
+            <label for="loan-duration">Duration (Months)</label>
+            <input type="number" id="loan-duration" min="1" max="360" required placeholder="12">
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline modal-cancel-btn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Submit Application</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- 7. Admin Open Account Modal -->
+    <div id="modal-open-account" class="modal-card hidden">
+      <div class="modal-header">
+        <h3>Open New Bank Account</h3>
+        <button class="modal-close-btn">&times;</button>
+      </div>
+      <form id="open-account-form" class="modal-body">
+        <div class="form-group">
+          <label for="acc-customer-id">Customer ID</label>
+          <input type="text" id="acc-customer-id" required placeholder="e.g. CUST10001">
+        </div>
+
+        <div class="form-group">
+          <label for="acc-type">Account Type</label>
+          <select id="acc-type" class="form-select" required>
+            <option value="SAVINGS">SAVINGS Account</option>
+            <option value="CURRENT">CURRENT Account</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="acc-initial-balance">Opening Deposit Balance ($)</label>
+          <input type="number" id="acc-initial-balance" min="0" step="0.01" required value="500">
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline modal-cancel-btn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Open Account</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- 8. Edit Customer Modal (Admin / Self) -->
+    <div id="modal-edit-customer" class="modal-card hidden">
+      <div class="modal-header">
+        <h3>Edit Customer Profile</h3>
+        <button class="modal-close-btn">&times;</button>
+      </div>
+      <form id="edit-customer-form" class="modal-body">
+        <input type="hidden" id="edit-cust-db-id">
+        <input type="hidden" id="edit-cust-cid">
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="edit-firstname">First Name</label>
+            <input type="text" id="edit-firstname" required>
+          </div>
+          <div class="form-group">
+            <label for="edit-lastname">Last Name</label>
+            <input type="text" id="edit-lastname" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="edit-phone">Phone Number (10 digits)</label>
+          <input type="text" id="edit-phone" pattern="^\d{10}$" required>
+        </div>
+
+        <div class="form-group">
+          <label for="edit-address">Address</label>
+          <input type="text" id="edit-address" required>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline modal-cancel-btn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- 9. Statement / Mini-Statement Modal -->
+    <div id="modal-statement" class="modal-card modal-lg hidden">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-file-invoice text-indigo"></i> Account Statement</h3>
+        <button class="modal-close-btn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="statement-info-bar">
+          <div><span>Account Number:</span> <strong id="stmt-acc-num">-</strong></div>
+          <div><span>Current Balance:</span> <strong id="stmt-acc-bal">$0.00</strong></div>
+        </div>
+
+        <div class="table-container">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Txn ID</th>
+                <th>Timestamp</th>
+                <th>Type</th>
+                <th>Source</th>
+                <th>Destination</th>
+                <th>Amount</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody id="stmt-table-body">
+              <!-- Populated dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" id="print-stmt-btn"><i class="fa-solid fa-print"></i> Print Receipt</button>
+        <button type="button" class="btn btn-outline modal-cancel-btn">Close</button>
+      </div>
+    </div>
+
+    <!-- 10. Admin Customer Inspector Modal -->
+    <div id="modal-inspect-customer" class="modal-card modal-lg hidden">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-id-card text-indigo"></i> Customer Complete Audit File</h3>
+        <button class="modal-close-btn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="profile-card card mb-3">
+          <div class="profile-header-banner">
+            <div class="profile-avatar-large" id="inspect-avatar-lg">C</div>
+            <div class="profile-title-group">
+              <h2 id="inspect-full-name">Customer Name</h2>
+              <span class="profile-id-badge" id="inspect-cust-id">CID: -</span>
+            </div>
+          </div>
+          <div class="profile-details-grid">
+            <div class="detail-item"><span class="detail-label">Email</span><span class="detail-value" id="inspect-email">-</span></div>
+            <div class="detail-item"><span class="detail-label">Phone</span><span class="detail-value" id="inspect-phone">-</span></div>
+            <div class="detail-item"><span class="detail-label">Address</span><span class="detail-value" id="inspect-address">-</span></div>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="card">
+            <div class="card-header"><h4>Linked Bank Accounts</h4></div>
+            <div class="card-body">
+              <div id="inspect-accounts-list" class="accounts-summary-list"></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><h4>Loan Applications</h4></div>
+            <div class="card-body">
+              <div id="inspect-loans-list" class="transactions-list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline modal-cancel-btn">Close</button>
+      </div>
+    </div>
+
+    <!-- 11. Admin Account Status Change Modal -->
+    <div id="modal-account-status" class="modal-card hidden">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-sliders text-amber"></i> Update Account Status</h3>
+        <button class="modal-close-btn">&times;</button>
+      </div>
+      <form id="account-status-form" class="modal-body">
+        <input type="hidden" id="status-target-acc-num">
+        <div class="form-group">
+          <label>Target Account Number</label>
+          <input type="text" id="status-display-acc-num" readonly class="form-control-plaintext">
+        </div>
+        <div class="form-group">
+          <label for="status-select">Select New Account Status</label>
+          <select id="status-select" class="form-select" required>
+            <option value="ACTIVE">ACTIVE (Normal Operations)</option>
+            <option value="BLOCKED">BLOCKED (Blocked / Under Audit)</option>
+            <option value="CLOSED">CLOSED (Closed Account)</option>
+          </select>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline modal-cancel-btn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Status</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- 12. Delete Profile Confirmation Modal -->
+    <div id="modal-delete-profile" class="modal-card hidden">
+      <div class="modal-header">
+        <h3 class="text-danger"><i class="fa-solid fa-triangle-exclamation"></i> Close Customer Profile</h3>
+        <button class="modal-close-btn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin-bottom: 16px;">Are you sure you want to <strong>permanently delete and close</strong> your customer profile?</p>
+        <div class="alert alert-warning" style="background-color: var(--badge-danger-bg); color: var(--badge-danger-text); padding: 12px; border-radius: var(--radius-sm); font-size: 0.9rem;">
+          <i class="fa-solid fa-triangle-exclamation"></i> This operation will delete your profile data. You will be signed out immediately.
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline modal-cancel-btn">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirm-delete-profile-btn">Yes, Close My Profile</button>
+      </div>
+    </div>
+
+    <!-- 13. Create Customer Profile Modal (First-time customer self setup) -->
+    <div id="modal-create-profile" class="modal-card hidden">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-id-card text-indigo"></i> Create Customer Profile</h3>
+        <button class="modal-close-btn">&times;</button>
+      </div>
+      <form id="create-profile-form" class="modal-body">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="create-prof-firstname">First Name</label>
+            <input type="text" id="create-prof-firstname" required placeholder="John">
+          </div>
+          <div class="form-group">
+            <label for="create-prof-lastname">Last Name</label>
+            <input type="text" id="create-prof-lastname" required placeholder="Doe">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="create-prof-phone">Phone Number (10 digits)</label>
+          <input type="text" id="create-prof-phone" pattern="^\d{10}$" required placeholder="9876543210">
+        </div>
+
+        <div class="form-group">
+          <label for="create-prof-address">Residential Address</label>
+          <input type="text" id="create-prof-address" required placeholder="124 Financial Way, Metro City">
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline modal-cancel-btn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Create Profile</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- 14. Single Account Lookup Modal -->
+    <div id="modal-account-lookup" class="modal-card hidden">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-magnifying-glass text-indigo"></i> Account Detail Lookup</h3>
+        <button class="modal-close-btn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="account-lookup-form" style="display: flex; gap: 10px; margin-bottom: 20px;">
+          <input type="text" id="lookup-acc-input" class="form-control" required placeholder="Enter Account Number (e.g. ACC10001)" style="flex:1;">
+          <button type="submit" class="btn btn-primary"><i class="fa-solid fa-search"></i> Lookup</button>
+        </form>
+
+        <div id="lookup-acc-result" class="hidden">
+          <div class="card" style="padding: 20px; background-color: var(--bg-secondary); border: 1px solid var(--border-color);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+              <span class="acc-type-chip" id="lookup-result-type">SAVINGS</span>
+              <span class="badge badge-active" id="lookup-result-status">ACTIVE</span>
+            </div>
+            <div style="font-size: 1.4rem; font-weight: 800; font-family: monospace; margin-bottom: 12px;" id="lookup-result-number">ACC10001</div>
+            <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+              <span style="color: var(--text-secondary);">Customer ID:</span>
+              <code id="lookup-result-cust-id">CUST10001</code>
+            </div>
+            <div style="display: flex; justify-content: space-between; font-size: 1.1rem; font-weight: 700;">
+              <span style="color: var(--text-secondary);">Available Balance:</span>
+              <span style="color: var(--secondary);" id="lookup-result-balance">$0.00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline modal-cancel-btn">Close</button>
+      </div>
+    </div>
+
+    <!-- 15. Bank Desk Onboard Customer Modal -->
+    <div id="modal-bank-desk-cust" class="modal-card hidden">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-cash-register text-accent"></i> Bank Desk - Onboard Customer</h3>
+        <button class="modal-close-btn">&times;</button>
+      </div>
+      <form id="bank-desk-cust-form" class="modal-body">
+        <input type="hidden" id="bankdesk-cust-id">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="bankdesk-firstname">First Name</label>
+            <input type="text" id="bankdesk-firstname" required placeholder="Alice">
+          </div>
+          <div class="form-group">
+            <label for="bankdesk-lastname">Last Name</label>
+            <input type="text" id="bankdesk-lastname" required placeholder="Smith">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="bankdesk-phone">Phone Number</label>
+            <input type="text" id="bankdesk-phone" pattern="^\d{10}$" required placeholder="9876543210">
+          </div>
+          <div class="form-group">
+            <label for="bankdesk-email">Email</label>
+            <input type="email" id="bankdesk-email" required placeholder="alice@example.com">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="bankdesk-address">Address</label>
+          <input type="text" id="bankdesk-address" required placeholder="456 Bank Street, Financial Hub">
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline modal-cancel-btn">Cancel</button>
+          <button type="submit" class="btn btn-accent">Submit to Bank Desk</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- 16. Bank Desk Open Account Modal -->
+    <div id="modal-bank-desk-acc" class="modal-card hidden">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-vault text-emerald"></i> Bank Desk - Open Account</h3>
+        <button class="modal-close-btn">&times;</button>
+      </div>
+      <form id="bank-desk-acc-form" class="modal-body">
+        <div class="form-group">
+          <label for="bankdesk-acc-cust-id">Customer ID</label>
+          <input type="text" id="bankdesk-acc-cust-id" required placeholder="e.g. CUST10001">
+        </div>
+
+        <div class="form-group">
+          <label for="bankdesk-acc-type">Account Type</label>
+          <select id="bankdesk-acc-type" class="form-select" required>
+            <option value="SAVINGS">SAVINGS Account</option>
+            <option value="CURRENT">CURRENT Account</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="bankdesk-acc-balance">Initial Deposit ($)</label>
+          <input type="number" id="bankdesk-acc-balance" min="0" step="0.01" required value="500">
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline modal-cancel-btn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Open Account (Bank Desk)</button>
+        </div>
+      </form>
+    </div>
+
+  </div>
+
+  <script src="api.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
